@@ -1,0 +1,9 @@
+{
+  "http_addr": ":49008",
+  "heartbeat_stale_after": "5m",
+  "sync_interval": "30s",
+  "recovery_interval": "1m",
+  "incident_sync_sla": "2m",
+  "check_in_max_interval": "15m",
+  "route_deviation_meters": 50
+}
