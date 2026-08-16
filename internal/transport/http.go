@@ -280,7 +280,11 @@ func (s *Server) reportIncident(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "invalid incident: "+err.Error())
 		return
 	}
-	out, created, _ := s.svc.ReportIncident(inc)
+	out, created, err := s.svc.ReportIncident(inc)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
 	if !created {
 		writeJSON(w, http.StatusOK, map[string]any{"incident": out, "deduplicated": true})
 		return
